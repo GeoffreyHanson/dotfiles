@@ -15,6 +15,7 @@ local function diagnostic_goto(next, severity)
   end
 end
 
+-- Diagnostics
 map("n", "]d", diagnostic_goto(true), { desc = "Next Diagnostic" })
 map("n", "[d", diagnostic_goto(false), { desc = "Prev Diagnostic" })
 
@@ -24,8 +25,36 @@ map("n", "[e", diagnostic_goto(false, "ERROR"), { desc = "Prev Error" })
 map("n", "]w", diagnostic_goto(true, "WARN"), { desc = "Next Warning" })
 map("n", "[w", diagnostic_goto(false, "WARN"), { desc = "Prev Warning" })
 
-map("n", "<leader>w", "<cmd>write<cr>", { desc = "Save file" })
-map("n", "<leader>q", "<cmd>quit<cr>", { desc = "Quit window" })
+-- Splits
+map("n", "-", "<cmd>split<cr>", { desc = "Split below" })
+map("n", "|", "<cmd>vsplit<cr>", { desc = "Split right" })
+
+-- Buffers
+map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
+map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next buffer" })
+map("n", "[b", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
+map("n", "]b", "<cmd>bnext<cr>", { desc = "Next buffer" })
+map("n", "<leader>bi", function()
+  Snacks.bufdelete.invisible()
+end, {desc = "Delete Invisible Buffers"})
+map("n", "<leader>bd", function()
+  Snacks.bufdelete()
+end, { desc = "Delete buffer" })
+map("n", "<leader>bD", function()
+  Snacks.bufdelete({ force = true })
+end, { desc = "Delete buffer (force)" })
+map("n", "<leader>bo", function()
+  Snacks.bufdelete.other()
+end, { desc = "Delete other buffers" })
+
+-- Window management
+map("n", "<leader>wo", "<cmd>only<cr>", { desc = "Close other windows" })
+map("n", "<leader>wq", "<cmd>quit<cr>", { desc = "Quit window" })
+map("n", "<leader>wd", "<cmd>close<cr>", { desc = "Delete window" })
+map("n", "<leader>ww", "<C-w>w", { desc = "Switch window" })
+map("n", "<leader>w<", "<C-w><", { desc = "Decrease window width" })
+map("n", "<leader>w>", "<C-w>>", { desc = "Increase window width" })
+map("n", "<leader>wx", "<C-w>x", { desc = "Swap with next window" })
 
 map("n", "<C-h>", "<C-w>h", { desc = "Move to left window" })
 map("n", "<C-j", "<C-w>j", { desc = "Move to lower window" })

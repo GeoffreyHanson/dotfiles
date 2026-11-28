@@ -14,7 +14,6 @@ vim.opt.signcolumn = "yes" -- Always show sign column
 vim.opt.splitright = true -- V split right
 vim.opt.splitbelow = true -- H split below
 
--- vim.opt.scrolloff = 4
--- vim.opt.sidescrolloff = 8
+vim.opt.formatoptions:remove({ "r", "o" }) -- Do not continue comments on a new line
 
 vim.opt.clipboard = "unnamedplus"
