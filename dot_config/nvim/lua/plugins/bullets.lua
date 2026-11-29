@@ -1,9 +1,6 @@
 return {
-  {
-    "dkarter/bullets.vim",
-    ft = { "markdown", "text", "gitcommit" },
-    init = function()
-      vim.g.bullets_enabled_file_types = { "markdown", "text", "gitcommit" }
-    end,
-  },
+  spec = "https://github.com/dkarter/bullets.vim",
+  preload = function()
+    vim.g.bullets_enabled_file_types = { "markdown", "text", "gitcommit" }
+  end,
 }
